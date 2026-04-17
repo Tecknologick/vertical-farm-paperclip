@@ -1,0 +1,40 @@
+# Mosquitto ACL — Farming Robots
+# Syntax: user <username> then read/write/readwrite <topic-pattern>
+
+# Ingest service: read all farm telemetry topics
+user broker
+readwrite farm/#
+
+# Gateway node: full farm access (bridges sensor → cloud)
+user gateway
+readwrite farm/#
+
+# Sensor nodes: publish only to their own data/status topics
+# Read actuator topics for cross-node awareness (future)
+user sensor-node-01
+write farm/sensor/sensor-node-01/data
+write farm/sensor/sensor-node-01/status
+read  farm/gateway/status
+
+user sensor-node-02
+write farm/sensor/sensor-node-02/data
+write farm/sensor/sensor-node-02/status
+read  farm/gateway/status
+
+# Actuator nodes: subscribe to their cmd topic, publish ack and state
+user actuator-node-01
+read  farm/actuator/actuator-node-01/cmd
+write farm/actuator/actuator-node-01/ack
+write farm/actuator/actuator-node-01/state
+read  farm/gateway/status
+
+user actuator-node-02
+read  farm/actuator/actuator-node-02/cmd
+write farm/actuator/actuator-node-02/ack
+write farm/actuator/actuator-node-02/state
+read  farm/gateway/status
+
+# Dashboard / API server: read all, write commands only
+user dashboard
+read  farm/#
+write farm/actuator/+/cmd

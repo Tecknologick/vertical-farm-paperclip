@@ -1,3 +1,4 @@
 [submodule "docs/paperclip-docs"]
 	path = docs/paperclip-docs
 	url = https://github.com/paperclipai/docs
+	ignore = untracked

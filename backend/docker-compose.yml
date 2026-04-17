@@ -1,0 +1,92 @@
+version: "3.9"
+
+# Farming Robots — local farm server stack
+# Run: docker compose --env-file .env up -d
+# Requires: Docker 24+, ~1 GB RAM free
+
+services:
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/acl:/mosquitto/config/acl:ro
+      - mosquitto-data:/var/lib/mosquitto
+      - mosquitto-logs:/var/log/mosquitto
+      # Password file is created on first run (see backend-setup.md §3)
+      - mosquitto-passwd:/etc/mosquitto/passwd
+    ports:
+      - "127.0.0.1:1883:1883"   # LAN access via host firewall; do not expose to internet
+    networks:
+      - farm-net
+
+  influxdb:
+    image: influxdb:2.7
+    restart: unless-stopped
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_ADMIN_PASS:-changeme}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG:-farming-robots}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET:-farm}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN}
+      DOCKER_INFLUXDB_INIT_RETENTION: 0   # infinite retention (Phase 1)
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+    ports:
+      - "127.0.0.1:8086:8086"   # local only; API served behind nginx in production
+    networks:
+      - farm-net
+
+  ingest:
+    build:
+      context: ./ingest
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - mosquitto
+      - influxdb
+    networks:
+      - farm-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  alerting:
+    build:
+      context: ./alerting
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    # Notification credentials — add to .env (all optional; omit to disable channel)
+    environment:
+      MQTT_HOST: mosquitto
+      INFLUX_URL: http://influxdb:8086
+      # EMAIL_SMTP_HOST, EMAIL_SMTP_PORT, EMAIL_USER, EMAIL_PASS set via .env
+      # TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID set via .env
+      # ALERT_EMAIL_TO defaults to mikeaxle2006@gmail.com
+      # PAPERCLIP_ALERT_API_KEY, PAPERCLIP_COMPANY_ID, PAPERCLIP_OPS_AGENT_ID set via .env
+    depends_on:
+      - mosquitto
+      - influxdb
+    networks:
+      - farm-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  mosquitto-data:
+  mosquitto-logs:
+  mosquitto-passwd:
+  influxdb-data:
+
+networks:
+  farm-net:
+    driver: bridge

@@ -1,0 +1,4 @@
+paho-mqtt==1.6.1
+requests==2.31.0
+APScheduler==3.10.4
+influxdb-client==1.42.0
