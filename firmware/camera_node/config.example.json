@@ -1,0 +1,18 @@
+{
+  "node_id": "camera-node-01",
+  "zone": "grow-rack-a",
+  "mqtt_host": "192.168.1.10",
+  "mqtt_port": 1883,
+  "mqtt_user": "cam01",
+  "mqtt_pass": "CHANGE_ME",
+  "capture_interval_s": 300,
+  "frame_archive_dir": "/data/frames",
+  "thumbnail_width_px": 640,
+  "detection": {
+    "yellowing_warning_ratio": 0.15,
+    "yellowing_alert_ratio": 0.30,
+    "wilt_warning_coverage_drop_pct": 15,
+    "wilt_alert_coverage_drop_pct": 30,
+    "baseline_update_interval_h": 24
+  }
+}

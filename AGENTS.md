@@ -132,6 +132,7 @@ Add a skill under `skills/<skill-name>/SKILL.md`, register it in the Paperclip S
 | `docs/iot-architecture-v1.md` | ESP32 node design, MQTT schema, buffering strategy |
 | `docs/sensor-thresholds.md` | WARN/CRITICAL bands for all sensor variables |
 | `docs/nutrient-baselines.md` | pH/EC targets and dosing schedules for lettuce and strawberries |
+| `docs/hardware-inventory.md` | Owned hardware, procurement gaps, Plan A / Plan B build tracks |
 | `docs/backend-setup.md` | How to deploy the MQTT + InfluxDB + alerting stack |
 | `docs/paperclip-docs/` | Paperclip platform documentation (git submodule) |
 | `reports/` | Agent-generated operational reports |

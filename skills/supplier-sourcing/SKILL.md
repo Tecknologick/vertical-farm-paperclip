@@ -16,17 +16,52 @@ Before searching for products, pick the right pipeline based on urgency, size, a
 | Situation | Pipeline |
 |---|---|
 | Urgent restock (needed within 1–2 weeks) | South Africa route |
-| Small parts: sensors, pumps, connectors | China (Fycargo / AliExpress) or SA |
+| Small parts: sensors, pumps, connectors | China (Fycargo / AliExpress) or SA or Amazon |
+| Electronics modules, Arduino, Raspberry Pi, cameras | Amazon first — reliable, good specs, proven by Operator |
 | Medium systems: LED fixtures, dosing units | China LCL via Fycargo |
 | Large/heavy: full chambers, inverters, panels | China FCL via Prime Freight Net or Forlan |
 | Growing consumables: nutrients, net pots, seeds | South Africa (hydroponic.co.za first) |
 | Already proven supplier in SA | South Africa route always |
 
-**Rule of thumb:** South Africa for speed and consumables. China for cost on capital equipment.
+**Rule of thumb:** South Africa for speed and consumables. China for cost on capital equipment. Amazon for electronics, microcontrollers, sensors, and IoT components — the Operator has a track record of ordering from Amazon (Arduino boards, grow lights, peristaltic pumps, cameras).
 
 ---
 
-## 2. South Africa Pipeline (Fast — 2–7 days road freight)
+## 2. Amazon Pipeline (Electronics & IoT Components)
+
+Amazon is the Operator's preferred source for electronics, microcontrollers, cameras, and IoT hardware. The Operator has personally sourced Arduino boards, grow lights, peristaltic pumps, and Raspberry Pi cameras from Amazon.
+
+### Always check BOTH storefronts and present both to the Operator:
+- **Amazon.com (US)** — https://www.amazon.com — widest selection; ships to a US forwarding address then onward to Zambia.
+- **Amazon.co.za (South Africa)** — https://www.amazon.co.za — ships within SA and can be forwarded to Zambia via SA logistics partners. Faster, but often more expensive than the US equivalent.
+
+**Never assume one is cheaper.** Amazon.co.za frequently prices items significantly higher than Amazon.com. Always calculate the landed cost for both and present them side by side so the Operator can decide.
+
+### Amazon → Zambia route:
+Amazon does not ship directly to Zambia.
+- **Amazon.co.za**: ships to the SA forwarding address → Forlan or other SA→Zambia partner for the final leg.
+- **Amazon.com (US)**: ships to the US forwarding address → forwarder consolidates → SA or direct to Livingstone.
+
+Confirm both forwarding addresses with the Operator before placing any order.
+
+### What to source from Amazon (proven by Operator):
+- Raspberry Pi boards and camera modules (Pi Zero, Pi 4, Camera Module 3, AI Camera)
+- Arduino boards (Uno, Mega, Nano)
+- ESP32 and ESP8266 development boards
+- Peristaltic dosing pumps
+- LED grow lights (small/supplemental)
+- Sensors: pH, EC, temperature, humidity, CO₂
+- Relay boards, MOSFETs, power supplies
+- Cables, connectors, enclosures
+
+### Notes:
+- Always check Amazon price vs AliExpress — for small quantities Amazon is often comparable and ships faster to the forwarding address.
+- Check the ASIN (product ID) when re-ordering to ensure the exact same product. Amazon listings change.
+- Prefer **Fulfilled by Amazon (FBA)** listings over third-party shipped — more reliable for international forwarding.
+
+---
+
+## 3. South Africa Pipeline (Fast — 2–7 days road freight)
 
 ### Primary suppliers to check first:
 - **hydroponic.co.za** — https://hydroponic.co.za/shop/ — primary source for nutrients (EHG Grow), net pots, grow media, pH/EC kits, and hydroponic hardware. Ships to Zambia.

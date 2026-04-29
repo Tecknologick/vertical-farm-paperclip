@@ -1,6 +1,6 @@
 ---
 name: knowledge-base
-description: Use this skill to find reference documentation for this project. Load it when you need to understand how Paperclip works, how to interact with the Paperclip API, or when you need foundational knowledge about hydroponics, nutrient management, growing systems, or crop science.
+description: Use this skill to find reference documentation for this project. Load it when you need to understand how Paperclip works, how to interact with the Paperclip API, when you need foundational knowledge about hydroponics, nutrient management, growing systems, or crop science, or when you need to know what hardware (microcontrollers, sensors, actuators) is available or still needed.
 ---
 
 # Knowledge Base
@@ -38,6 +38,22 @@ Two reference documents are available to all agents. Read them when a task requi
 - You are writing training materials or consultancy content and need accurate first-principles
 
 **How to read it:** This is a PDF. Read specific pages or sections relevant to your task — you do not need to read it cover to cover. Key sections: nutrient solution management (pH, EC), NFT system design, light and photoperiod, common deficiencies.
+
+---
+
+## 3. Hardware Inventory
+
+**Path:** `/Users/michaellungu/Projects/vertical-farm-paperclip/docs/hardware-inventory.md`
+
+**What it covers:** Every piece of owned hardware (microcontrollers, sensors, actuators, power electronics), procurement gaps, and the two parallel build tracks — Plan A (optimal, full procurement) and Plan B (scaled-down, build with current stock).
+
+**When to use it:**
+- You are designing firmware or wiring and need to know which boards, sensors, or actuators are on hand
+- You are writing a procurement spec and need to know what is already owned vs. still needed
+- You need sensor interface details (analog vs. I2C/UART, voltage, accuracy) to plan a node design
+- You are deciding between Plan A and Plan B for a given subsystem
+
+**How to read it:** Scan the status column (✓ Owned / ✗ Needed / ⚠ Owned but gap noted) to quickly filter. The Procurement Gaps Summary at the bottom lists urgent blockers and plan-specific requirements.
 
 ---
 
